@@ -1,0 +1,665 @@
+
+/* ========================================
+   RATTAIAH MART - NON VEG PAGE
+   ======================================== */
+
+.nonveg-page {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  background: #f6f0e4;
+  color: #0c3023;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.nonveg-page * {
+  box-sizing: border-box;
+}
+
+.nonveg-page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nonveg-page a {
+  text-decoration: none;
+}
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.nonveg-hero {
+  min-height: 490px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #092d20;
+  color: #fff;
+}
+
+.nonveg-hero-content {
+  padding: 65px 8% 45px 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.nonveg-eyebrow {
+  color: #f8b92d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin: 0 0 20px;
+}
+
+.nonveg-hero h1 {
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(46px, 5.3vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -1px;
+  margin: 0;
+  font-weight: 900;
+}
+
+.nonveg-hero h1 span {
+  color: #f9b92e;
+}
+
+.nonveg-hero-description {
+  max-width: 390px;
+  color: #e1e7df;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 22px 0;
+}
+
+.nonveg-primary-btn {
+  display: inline-block;
+  padding: 15px 24px;
+  background: #f8b92d;
+  color: #092d20;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: 0.25s;
+}
+
+.nonveg-primary-btn:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.nonveg-hero-note {
+  margin-top: 38px;
+  color: #d7dfd8;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.nonveg-hero-image {
+  position: relative;
+  min-height: 490px;
+  overflow: hidden;
+}
+
+.nonveg-hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 25, 17, 0.65),
+    transparent 55%
+  );
+}
+
+.nonveg-image-caption {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  width: 70%;
+  padding: 20px 24px;
+  background: #fffdf8;
+  color: #0c3023;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nonveg-image-caption span {
+  color: #bd7928;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.nonveg-image-caption strong {
+  font-size: 15px;
+}
+
+/* ========================================
+   COMMON SECTION HEADING
+   ======================================== */
+
+.nonveg-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.nonveg-heading > div > p {
+  color: #df4b36;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  margin: 0 0 10px;
+}
+
+.nonveg-heading h2 {
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(30px, 3.8vw, 48px);
+  line-height: 1;
+  margin: 0;
+  color: #0c3023;
+  letter-spacing: 0.3px;
+}
+
+.nonveg-heading > span {
+  max-width: 230px;
+  text-align: right;
+  color: #77776d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   CATEGORIES
+   ======================================== */
+
+.nonveg-categories {
+  padding: 75px 7%;
+}
+
+.nonveg-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.nonveg-category-card {
+  display: block;
+  background: #fff;
+  color: #0c3023;
+  transition: transform 0.25s;
+}
+
+.nonveg-category-card:hover {
+  transform: translateY(-5px);
+}
+
+.nonveg-category-image {
+  position: relative;
+  height: 205px;
+  overflow: hidden;
+}
+
+.nonveg-category-image img {
+  transition: transform 0.4s;
+}
+
+.nonveg-category-card:hover img {
+  transform: scale(1.05);
+}
+
+.nonveg-category-image > span {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  padding: 10px 13px;
+  background: #f8b92d;
+  color: #092d20;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.nonveg-category-info {
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.nonveg-category-info h3 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.nonveg-category-info span {
+  color: #df4b36;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* ========================================
+   FEATURE BANNER
+   ======================================== */
+
+.nonveg-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 340px;
+}
+
+.nonveg-feature-text {
+  background: #f8b92d;
+  padding: 55px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.nonveg-feature-text > p:first-child {
+  color: #0c3023;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.nonveg-feature-text h2 {
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.05;
+  margin: 12px 0;
+  color: #0c3023;
+}
+
+.nonveg-feature-text h2 span {
+  color: #df4b36;
+}
+
+.nonveg-feature-description {
+  max-width: 360px;
+  color: #4e4a36;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.nonveg-feature-text > a {
+  margin-top: 14px;
+  background: #df4b36;
+  color: white;
+  padding: 14px 22px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.nonveg-feature-image {
+  height: 340px;
+  overflow: hidden;
+}
+
+/* ========================================
+   PRODUCTS
+   ======================================== */
+
+.nonveg-products {
+  padding: 75px 7%;
+}
+
+.nonveg-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.nonveg-product-card {
+  background: #fff;
+  min-width: 0;
+  transition: transform 0.25s;
+}
+
+.nonveg-product-card:hover {
+  transform: translateY(-4px);
+}
+
+.nonveg-product-image {
+  position: relative;
+  height: 225px;
+  overflow: hidden;
+  background: #e9e3d7;
+}
+
+.nonveg-product-image img {
+  transition: transform 0.4s;
+}
+
+.nonveg-product-card:hover .nonveg-product-image img {
+  transform: scale(1.04);
+}
+
+.nonveg-product-image > span {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  background: #f8b92d;
+  color: #092d20;
+  padding: 10px 12px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.nonveg-product-info {
+  padding: 19px;
+}
+
+.nonveg-product-category {
+  color: #df4b36;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin: 0 0 10px;
+}
+
+.nonveg-product-info h3 {
+  color: #0c3023;
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.nonveg-weight {
+  color: #77776d;
+  font-size: 11px;
+  margin: 0;
+}
+
+.nonveg-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #e9e3d7;
+  margin-top: 15px;
+  padding-top: 14px;
+}
+
+.nonveg-price strong {
+  font-size: 18px;
+  color: #0c3023;
+}
+
+.nonveg-price del {
+  font-size: 12px;
+  color: #999;
+}
+
+.nonveg-product-info button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  background: #0c3023;
+  color: white;
+  border: none;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.nonveg-product-info button:hover {
+  background: #df4b36;
+}
+
+/* ========================================
+   PROMISE
+   ======================================== */
+
+.nonveg-promise {
+  background: #f8b92d;
+  padding: 55px 7%;
+  text-align: center;
+}
+
+.nonveg-promise > p {
+  color: #0c3023;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.nonveg-promise > h2 {
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-size: 36px;
+  line-height: 1.05;
+  margin: 12px 0 35px;
+  color: #0c3023;
+}
+
+.nonveg-promise-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.nonveg-promise-grid > div {
+  padding: 10px 15px;
+  border-right: 1px solid rgba(12, 48, 35, 0.2);
+}
+
+.nonveg-promise-grid > div:last-child {
+  border-right: none;
+}
+
+.nonveg-promise-grid span {
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.nonveg-promise-grid h3 {
+  font-size: 13px;
+  margin: 10px 0 6px;
+}
+
+.nonveg-promise-grid p {
+  font-size: 11px;
+  color: #4e4a36;
+  line-height: 1.5;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.nonveg-footer {
+  background: #092d20;
+  color: #fff;
+  padding: 50px 7%;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 35px;
+}
+
+.nonveg-footer-brand h2 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin: 0 0 4px;
+}
+
+.nonveg-footer-brand > span {
+  color: #f8b92d;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.nonveg-footer p {
+  color: #d0d8d1;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.nonveg-footer h3 {
+  color: #f8b92d;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin: 5px 0 18px;
+}
+
+.nonveg-footer a {
+  display: block;
+  color: #d0d8d1;
+  font-size: 11px;
+  margin: 12px 0;
+}
+
+.nonveg-footer a:hover {
+  color: #f8b92d;
+}
+
+.nonveg-copyright {
+  background: #062419;
+  color: #aebbb1;
+  padding: 16px 7%;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+/* ========================================
+   TABLET
+   ======================================== */
+
+@media (max-width: 900px) {
+  .nonveg-hero {
+    min-height: 420px;
+  }
+
+  .nonveg-hero-image {
+    min-height: 420px;
+  }
+
+  .nonveg-hero-content {
+    padding-left: 8%;
+  }
+
+  .nonveg-category-image {
+    height: 170px;
+  }
+
+  .nonveg-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nonveg-footer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ========================================
+   MOBILE
+   ======================================== */
+
+@media (max-width: 600px) {
+  .nonveg-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .nonveg-hero-content {
+    padding: 55px 7%;
+  }
+
+  .nonveg-hero h1 {
+    font-size: 52px;
+  }
+
+  .nonveg-hero-image {
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .nonveg-image-caption {
+    width: 85%;
+  }
+
+  .nonveg-categories,
+  .nonveg-products {
+    padding: 50px 6%;
+  }
+
+  .nonveg-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nonveg-heading > span {
+    text-align: left;
+  }
+
+  .nonveg-category-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .nonveg-category-image {
+    height: 210px;
+  }
+
+  .nonveg-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .nonveg-feature-image {
+    height: 250px;
+  }
+
+  .nonveg-product-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .nonveg-product-image {
+    height: 230px;
+  }
+
+  .nonveg-promise-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 20px;
+  }
+
+  .nonveg-promise-grid > div:nth-child(2) {
+    border-right: none;
+  }
+
+  .nonveg-footer {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 15px;
+    padding: 40px 6%;
+  }
+
+  .nonveg-footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .nonveg-cart-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+  padding: 15px 20px;
+  background: #f4f2eb;
+  color: #173f30;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+    }
+
+.nonveg-cart-count a {
+  color: #173f30;
+  text-decoration: none;
+}
+}
