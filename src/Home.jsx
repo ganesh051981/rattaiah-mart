@@ -71,15 +71,26 @@ function Home() {
       {/* HERO SECTION */}
       <section className="home-hero">
 
+        <img
+          className="home-hero-bg"
+          src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1800"
+          alt="Fresh vegetables in a grocery store"
+        />
+
+        <div className="home-hero-overlay"></div>
+
         <div className="home-hero-content">
+
           <p className="home-eyebrow">
             FRESHNESS YOU CAN TASTE
           </p>
 
           <h1>
-            FRESH FOOD.
-            <span>HAPPY LIFE.</span>
+            GOOD FOOD.
+            <span>GOOD LIFE.</span>
           </h1>
+
+          <div className="home-line"></div>
 
           <p className="home-hero-description">
             From farm-fresh vegetables to everyday essentials,
@@ -89,26 +100,19 @@ function Home() {
           <Link to="/veg" className="home-button">
             SHOP COLLECTION <span>↗</span>
           </Link>
+
         </div>
 
-        <div className="home-hero-image">
-          <img
-            src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1400"
-            alt="Fresh vegetables in a grocery store"
-          />
-
-          <div className="home-image-caption">
-            <span>01 / RATTAIAH MART</span>
-            <p>Fresh picks. Every day.</p>
-          </div>
-        </div>
+        <span className="home-hero-number">
+          FRESH PICKS / 01
+        </span>
 
       </section>
 
-      {/* BENEFITS STRIP */}
+      {/* BENEFITS */}
       <section className="home-benefits">
-        <div><span>✳</span> FRESH SELECTION</div>
-        <div><span>✦</span> QUALITY PRODUCTS</div>
+        <div><span>✧</span> FRESH SELECTION</div>
+        <div><span>♧</span> QUALITY PRODUCTS</div>
         <div><span>♡</span> EVERYDAY ESSENTIALS</div>
         <div><span>✓</span> CARE YOU CAN TRUST</div>
       </section>
@@ -187,7 +191,7 @@ function Home() {
 
       </section>
 
-      {/* SECOND FEATURE */}
+      {/* INSPIRATION */}
       <section className="home-inspiration">
 
         <div className="home-inspiration-content">
@@ -203,7 +207,7 @@ function Home() {
             flavour to your everyday table.
           </p>
 
-          <Link to="/veg" className="home-red-button">
+          <Link to="/veg" className="home-button">
             EXPLORE NOW ↗
           </Link>
         </div>
@@ -265,6 +269,7 @@ function Home() {
 
       {/* FINAL BANNER */}
       <section className="home-final-banner">
+
         <p>YOUR EVERYDAY STORE</p>
 
         <h2>
@@ -280,6 +285,7 @@ function Home() {
         <Link to="/veg" className="home-button">
           START SHOPPING ↗
         </Link>
+
       </section>
 
       {/* FOOTER */}
