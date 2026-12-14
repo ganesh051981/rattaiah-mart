@@ -86,8 +86,9 @@ function Home() {
           </p>
 
           <h1>
-            GOOD FOOD.
-            <span>GOOD LIFE.</span>
+            GOOD FOOD. 
+            <span>GREAT FLAVOUR.</span>
+            FRESH EVERY DAY.
           </h1>
 
           <div className="home-line"></div>
