@@ -10,6 +10,7 @@ import NonVeg from "./NonVeg";
 import AboutUs from "./AboutUs";
 import Bar from "./Bar";
 import Cart from "./Cart";
+import Register from "./Register";
 
 import "./App.css";
 
@@ -22,10 +23,10 @@ function App() {
     <BrowserRouter>
       <header className="main-header">
         <ToastContainer
-    position="top-right"
-    autoClose={2500}
-    theme="colored"
-  />
+          position="top-right"
+          autoClose={2500}
+          theme="colored"
+        />
 
         <Link to="/home" className="brand-logo">
           <span className="brand-icon">♧</span>
@@ -41,6 +42,7 @@ function App() {
           <Link to="/nonveg">NonVeg</Link>
           <Link to="/bar">Bar</Link>
           <Link to="/aboutus">About Us</Link>
+          <Link to="/register">Register</Link>
           <Link to="/cart">Cart ({totalCartItems})</Link>
         </div>
 
@@ -48,7 +50,6 @@ function App() {
           <span>✧</span>
           <Link to="/cart">🛒</Link>
         </div>
-
       </header>
 
       <main className="page-content">
@@ -60,6 +61,7 @@ function App() {
           <Route path="/bar" element={<Bar />} />
           <Route path="/aboutus" element={<AboutUs />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/register" element={<Register />} />
         </Routes>
       </main>
     </BrowserRouter>
