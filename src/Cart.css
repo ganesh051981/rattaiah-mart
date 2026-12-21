@@ -269,4 +269,61 @@
   .continue-link {
     font-size: 9px;
   }
+
+
+/* UPI QR Payment */
+
+.upi-payment {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #dedfd6;
+}
+
+.upi-payment h3 {
+  color: #202923;
+  margin-bottom: 15px;
+}
+
+.upi-button {
+  width: 100%;
+  padding: 13px;
+  background: #174a3a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.upi-button:hover {
+  background: #103629;
+}
+
+.upi-qr-section {
+  text-align: center;
+  margin-top: 22px;
+}
+
+.upi-qr-section h4 {
+  margin-bottom: 15px;
+  color: #202923;
+}
+
+.upi-qr {
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+  background: white;
+  border: 1px solid #dedfd6;
+  border-radius: 8px;
+}
+
+.upi-qr-section p {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.upi-qr-section small {
+  color: #777;
+}
 }
