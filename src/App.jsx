@@ -1,5 +1,14 @@
 
-import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
+import { useState } from "react";
+import {
+  BrowserRouter,
+  Link,
+  Route,
+  Routes,
+  Navigate,
+  useNavigate
+} from "react-router-dom";
+
 import { useSelector } from "react-redux";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -10,17 +19,37 @@ import NonVeg from "./NonVeg";
 import AboutUs from "./AboutUs";
 import Bar from "./Bar";
 import Cart from "./Cart";
-import Register from "./Register";
+import Auth from "./Auth";
 
 import "./App.css";
 
-function App() {
+function AppContent() {
+  const navigate = useNavigate();
+
+  const [currentUser, setCurrentUser] = useState(() => {
+    return JSON.parse(localStorage.getItem("currentUser")) || null;
+  });
+
+  const [showAccount, setShowAccount] = useState(false);
+
   const totalCartItems = useSelector((state) =>
     state.cart.reduce((total, item) => total + item.quantity, 0)
   );
 
+  const handleLogin = (user) => {
+    localStorage.setItem("currentUser", JSON.stringify(user));
+    setCurrentUser(user);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("currentUser");
+    setCurrentUser(null);
+    setShowAccount(false);
+    navigate("/home");
+  };
+
   return (
-    <BrowserRouter>
+    <>
       <header className="main-header">
         <ToastContainer
           position="top-right"
@@ -42,13 +71,39 @@ function App() {
           <Link to="/nonveg">NonVeg</Link>
           <Link to="/bar">Bar</Link>
           <Link to="/aboutus">About Us</Link>
-          <Link to="/register">Register</Link>
           <Link to="/cart">Cart ({totalCartItems})</Link>
         </div>
 
         <div className="header-actions">
           <span>✧</span>
           <Link to="/cart">🛒</Link>
+
+          {currentUser ? (
+            <div className="account-menu">
+              <button
+                className="account-button"
+                onClick={() => setShowAccount(!showAccount)}
+              >
+                Welcome, {currentUser.name} ▾
+              </button>
+
+              {showAccount && (
+                <div className="account-dropdown">
+                  <p>{currentUser.email}</p>
+                  <button onClick={handleLogout}>
+                    Log Out
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <button
+              className="login-button"
+              onClick={() => navigate("/login")}
+            >
+              Log In
+            </button>
+          )}
         </div>
       </header>
 
@@ -61,9 +116,26 @@ function App() {
           <Route path="/bar" element={<Bar />} />
           <Route path="/aboutus" element={<AboutUs />} />
           <Route path="/cart" element={<Cart />} />
-          <Route path="/register" element={<Register />} />
+
+          <Route
+            path="/login"
+            element={<Auth onLogin={handleLogin} />}
+          />
+
+          <Route
+            path="/register"
+            element={<Navigate to="/login" replace />}
+          />
         </Routes>
       </main>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }
