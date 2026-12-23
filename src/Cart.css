@@ -269,6 +269,8 @@
   .continue-link {
     font-size: 9px;
   }
+}
+ /* CLOSE MOBILE MEDIA QUERY */
 
 
 /* UPI QR Payment */
@@ -326,4 +328,53 @@
 .upi-qr-section small {
   color: #777;
 }
+
+
+/* Customer Email Input */
+.cart-billing .customer-email {
+  width: 100%;
+  margin: 22px 0;
+}
+
+.cart-billing .customer-email label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #202923;
+  margin-bottom: 10px;
+}
+
+.cart-billing .customer-email input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #dedfd6;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #202923;
+  font-size: 14px;
+  outline: none;
+}
+
+.cart-billing .customer-email input:focus {
+  border-color: #174a3a;
+  box-shadow: 0 0 0 2px rgba(23, 74, 58, 0.1);
+}
+
+.checkout-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  background: #174a3a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkout-button:hover {
+  background: #103629;
 }

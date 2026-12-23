@@ -1,8 +1,10 @@
-
 import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import QRCode from "react-qr-code";
+import emailjs from "@emailjs/browser";
+import Swal from "sweetalert2";
+import confetti from "canvas-confetti";
 
 import {
   increaseQuantity,
@@ -14,13 +16,13 @@ import {
 import "./Cart.css";
 
 function Cart() {
+  const [customerEmail, setCustomerEmail] = useState("");
   const cartItems = useSelector((state) => state.cart);
   const dispatch = useDispatch();
 
   const [showQR, setShowQR] = useState(false);
 
-  // Replace these with the actual receiver's UPI details
-  const upiId = "YOUR_UPI_ID";
+  const upiId = "chvvsriganesh@okhdfcbank";
   const payeeName = "Rattaiah Mart";
 
   const totalItems = cartItems.reduce(
@@ -33,9 +35,89 @@ function Cart() {
     0
   );
 
+  const shippingCharge = 50;
+  const taxAmount = 100;
+
+  const totalAmount = totalPrice + shippingCharge + taxAmount;
+
   const upiLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(
     payeeName
-  )}&am=${totalPrice.toFixed(2)}&cu=INR`;
+  )}&am=${totalAmount.toFixed(2)}&cu=INR`;
+
+  const handleCheckout = () => {
+
+    // Check whether cart is empty
+    if (cartItems.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    // Validate email
+    if (
+      !customerEmail.trim() ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)
+    ) {
+      alert("Please enter a valid email address!");
+      return;
+    }
+
+    const orderId = "RM-" + Date.now();
+
+    const templateParams = {
+      order_id: orderId,
+
+      orders: cartItems.map((item) => ({
+        name: item.name,
+        price: (item.price * item.quantity).toFixed(2),
+        units: item.quantity,
+      })),
+
+      cost: {
+        shipping: shippingCharge.toFixed(2),
+        tax: taxAmount.toFixed(2),
+        total: totalAmount.toFixed(2),
+      },
+
+      email: customerEmail.trim(),
+    };
+
+    // EmailJS using then() and catch()
+    emailjs
+      .send(
+        "service_4owauhp",
+        "template_4xxuibr",
+        templateParams,
+        "41MO3EWUXemQcZco5"
+      )
+      .then(() => {
+        notification();
+      })
+      .catch((error) => {
+        console.error("EmailJS error:", error);
+        alert("❌ Email sending failed!");
+      });
+  };
+
+  // SweetAlert notification
+  const notification = () => {
+    Swal.fire({
+      icon: "success",
+      title: "✅ Order Placed!",
+      text: "Your order has been placed successfully.",
+      showConfirmButton: true,
+      confirmButtonText: "Track Order",
+      confirmButtonColor: "#2563eb",
+      showCancelButton: true,
+      cancelButtonText: "Close",
+      cancelButtonColor: "#ef4444",
+      timer: 5000,
+      timerProgressBar: true,
+    }).then(() => {
+	  confetti({
+		particleCount: 3000,
+		spread: 120,
+	  });
+  });}
 
   return (
     <div className="cart-page">
@@ -142,14 +224,38 @@ function Cart() {
               <strong>{totalItems}</strong>
             </div>
 
+            <div className="billing-info">
+              <span>Shipping Charge</span>
+              <strong>₹{shippingCharge.toFixed(2)}</strong>
+            </div>
+
+            <div className="billing-info">
+              <span>Taxes</span>
+              <strong>₹{taxAmount.toFixed(2)}</strong>
+            </div>
+
             <div className="billing-total">
               <span>Grand Total</span>
-              <strong>₹{totalPrice.toFixed(2)}</strong>
+              <strong>₹{totalAmount.toFixed(2)}</strong>
             </div>
 
             <p className="billing-note">
               Prices are calculated based on your selected quantities.
             </p>
+
+            {/* Customer Email */}
+            <div className="customer-email">
+              <label>
+                📧 Enter your Gmail to receive order confirmation
+              </label>
+
+              <input
+                type="email"
+                value={customerEmail}
+                onChange={(e) => setCustomerEmail(e.target.value)}
+                placeholder="you@example.com"
+              />
+            </div>
 
             {/* UPI QR Payment */}
             <div className="upi-payment">
@@ -165,22 +271,27 @@ function Cart() {
               {showQR && (
                 <div className="upi-qr-section">
                   <h4>
-                    Scan UPI QR to Pay ₹{totalPrice.toFixed(2)}
+                    Scan UPI QR to Pay ₹{totalAmount.toFixed(2)}
                   </h4>
 
                   <div className="upi-qr">
-                    <QRCode
-                      value={upiLink}
-                      size={180}
-                    />
+                    <QRCode value={upiLink} size={180} />
                   </div>
 
                   <p>UPI ID: {upiId}</p>
+
                   <small>
                     Scan using your UPI payment application.
                   </small>
                 </div>
               )}
+
+              <button
+                className="checkout-button"
+                onClick={handleCheckout}
+              >
+                ✅ Checkout & Send Email
+              </button>
             </div>
 
           </aside>

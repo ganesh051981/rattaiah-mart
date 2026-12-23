@@ -27,7 +27,7 @@ function AppContent() {
   const navigate = useNavigate();
 
   const [currentUser, setCurrentUser] = useState(() => {
-    return JSON.parse(localStorage.getItem("currentUser")) || null;
+    return JSON.parse(localStorage.getItem("loggedInUser")) || null;
   });
 
   const [showAccount, setShowAccount] = useState(false);
@@ -37,12 +37,12 @@ function AppContent() {
   );
 
   const handleLogin = (user) => {
-    localStorage.setItem("currentUser", JSON.stringify(user));
+    localStorage.setItem("loggedInUser", JSON.stringify(user));
     setCurrentUser(user);
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("currentUser");
+    localStorage.removeItem("loggedInUser");
     setCurrentUser(null);
     setShowAccount(false);
     navigate("/home");
