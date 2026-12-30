@@ -378,3 +378,227 @@
 .checkout-button:hover {
   background: #103629;
 }
+
+
+/* ================================
+   COUPON SECTION
+================================ */
+
+.coupon-section {
+  margin-top: 22px;
+  padding: 18px;
+  background: #f4f2eb;
+  border: 1px solid #dedfd6;
+  border-radius: 12px;
+}
+
+.coupon-section input {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+  border: 1px solid #c9c9bd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background: #ffffff;
+  color: #202923;
+  box-sizing: border-box;
+}
+
+.coupon-section input:focus {
+  border-color: #174a3a;
+  box-shadow: 0 0 0 3px rgba(23, 74, 58, 0.1);
+}
+
+.coupon-section button {
+  width: 100%;
+  padding: 12px;
+  background: #174a3a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.coupon-section button:hover {
+  background: #202923;
+}
+
+.coupon-section h4 {
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.coupon-section h3 {
+  color: #174a3a;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.coupon-section button:active {
+  transform: scale(0.98);
+}
+
+/* Coupon details */
+.coupon-section div {
+  margin-top: 12px;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #dedfd6;
+}
+
+
+/* =================================
+   LIMITED TIME OFFER TIMER
+================================= */
+
+.offer-timer {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 25px 0;
+  padding: 25px;
+  text-align: center;
+  background: #174a3a;
+  color: #ffffff;
+  border-radius: 14px;
+}
+
+.offer-timer h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.offer-timer p {
+  margin: 8px 0 18px;
+  color: #e8e8df;
+}
+
+.timer-display {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.timer-display div {
+  min-width: 75px;
+  padding: 12px;
+  background: #f4f2eb;
+  color: #174a3a;
+  border-radius: 10px;
+}
+
+.timer-display div h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: #174a3a;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.timer-display span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .offer-timer {
+    padding: 18px 10px;
+  }
+
+  .timer-display {
+    gap: 8px;
+  }
+
+  .timer-display div {
+    min-width: 65px;
+    padding: 10px 5px;
+  }
+
+  .timer-display h2 {
+    font-size: 23px;
+  }
+}
+
+
+/* =====================================
+   CUSTOMER DELIVERY DETAILS
+===================================== */
+
+.delivery-details {
+  margin: 25px 0;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #dedfd6;
+  border-radius: 12px;
+}
+
+.delivery-details h2 {
+  color: #153a2d;
+  font-size: 23px;
+  margin-bottom: 22px;
+  font-weight: 700;
+}
+
+.delivery-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.delivery-details label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #202923;
+}
+
+.delivery-details input,
+.delivery-details textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #d5d8d1;
+  border-radius: 7px;
+  background: #fafaf7;
+  color: #202923;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.delivery-details input:focus,
+.delivery-details textarea:focus {
+  border-color: #174a3a;
+  box-shadow: 0 0 0 3px rgba(23, 74, 58, 0.10);
+}
+
+.delivery-details textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.delivery-details button {
+  padding: 12px 18px;
+  background: #174a3a;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.delivery-details button:hover {
+  background: #c18a56;
+  color: #202923;
+}
+
+.delivery-details button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

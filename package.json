@@ -12,6 +12,7 @@
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
     "@reduxjs/toolkit": "^2.16.0",
+    "axios": "^1.23.0",
     "canvas-confetti": "^1.9.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
