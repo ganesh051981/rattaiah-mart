@@ -1,7 +1,7 @@
-
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import SiteFooter from "./components/SiteFooter.jsx";
 import "./Auth.css";
 
 function Auth({ onLogin }) {
@@ -17,7 +17,7 @@ function Auth({ onLogin }) {
 
   // SIGN UP
   const handleSignUp = (userdata) => {
-    let users = JSON.parse(localStorage.getItem("users")) || [];
+    const users = JSON.parse(localStorage.getItem("users")) || [];
 
     const exists = users.some(
       (user) => user.email.toLowerCase() === userdata.email.toLowerCase()
@@ -29,9 +29,7 @@ function Auth({ onLogin }) {
     }
 
     users.push(userdata);
-
     localStorage.setItem("users", JSON.stringify(users));
-
     alert("Account created successfully! Please Sign In.");
 
     reset();
@@ -40,7 +38,7 @@ function Auth({ onLogin }) {
 
   // SIGN IN
   const handleSignIn = (data) => {
-    let users = JSON.parse(localStorage.getItem("users")) || [];
+    const users = JSON.parse(localStorage.getItem("users")) || [];
 
     const user = users.find(
       (item) =>
@@ -55,139 +53,160 @@ function Auth({ onLogin }) {
 
     onLogin(user);
     alert("Login successful!");
-
     reset();
     navigate("/home");
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-card">
-
-        <h1>RATTAIAH MART</h1>
-        <p>Welcome! Access your account</p>
-
-        <div className="auth-tabs">
-          <button
-            className={activeTab === "signin" ? "active" : ""}
-            onClick={() => {
-              setActiveTab("signin");
-              reset();
-            }}
-          >
-            Sign In
-          </button>
-
-          <button
-            className={activeTab === "signup" ? "active" : ""}
-            onClick={() => {
-              setActiveTab("signup");
-              reset();
-            }}
-          >
-            Sign Up
-          </button>
+    <div className="rm-page auth-page">
+      <div className="auth-shell">
+        <div className="auth-visual">
+          <img
+            src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200"
+            alt="Rattaiah Mart fresh market"
+          />
+          <div className="auth-visual-overlay" />
+          <div className="auth-visual-copy">
+            <p className="rm-eyebrow">RATTAIAH MART</p>
+            <h2 className="rm-serif">
+              Fresh Choices. <span>Better Living.</span>
+            </h2>
+            <p>
+              Sign in to manage your basket, track recent orders, and enjoy
+              curated produce, kitchen specials, and cellar picks.
+            </p>
+          </div>
         </div>
 
-        {activeTab === "signin" ? (
+        <div className="auth-card">
+          <p className="rm-eyebrow">ACCOUNT ACCESS</p>
+          <h1 className="rm-serif">Welcome Back</h1>
 
-          <form onSubmit={handleSubmit(handleSignIn)}>
-            <h2>Sign In</h2>
-
-            <input
-              type="email"
-              placeholder="Enter Email"
-              {...register("email", {
-                required: "Email is required"
-              })}
-            />
-            {errors.email && <small>{errors.email.message}</small>}
-
-            <input
-              type="password"
-              placeholder="Enter Password"
-              {...register("password", {
-                required: "Password is required"
-              })}
-            />
-            {errors.password && <small>{errors.password.message}</small>}
-
-            <button type="submit" className="auth-submit">
+          <div className="auth-tabs">
+            <button
+              type="button"
+              className={activeTab === "signin" ? "active" : ""}
+              onClick={() => {
+                setActiveTab("signin");
+                reset();
+              }}
+            >
               Sign In
             </button>
 
-            <p className="auth-switch">
-              Don't have an account?
-              <span onClick={() => setActiveTab("signup")}>
-                Sign Up
-              </span>
-            </p>
-          </form>
-
-        ) : (
-
-          <form onSubmit={handleSubmit(handleSignUp)}>
-            <h2>Create Account</h2>
-
-            <input
-              type="text"
-              placeholder="Enter Username"
-              {...register("name", {
-                required: "Username is required"
-              })}
-            />
-            {errors.name && <small>{errors.name.message}</small>}
-
-            <input
-              type="email"
-              placeholder="Enter Email"
-              {...register("email", {
-                required: "Email is required"
-              })}
-            />
-            {errors.email && <small>{errors.email.message}</small>}
-
-            <input
-              type="password"
-              placeholder="Enter Password"
-              {...register("password", {
-                required: "Password is required",
-                minLength: {
-                  value: 6,
-                  message: "Minimum 6 characters required"
-                }
-              })}
-            />
-            {errors.password && <small>{errors.password.message}</small>}
-
-            <input
-              type="tel"
-              placeholder="Enter Phone Number"
-              {...register("phone", {
-                required: "Phone number is required",
-                pattern: {
-                  value: /^[0-9]{10}$/,
-                  message: "Enter valid 10-digit number"
-                }
-              })}
-            />
-            {errors.phone && <small>{errors.phone.message}</small>}
-
-            <button type="submit" className="auth-submit">
-              Create Account
+            <button
+              type="button"
+              className={activeTab === "signup" ? "active" : ""}
+              onClick={() => {
+                setActiveTab("signup");
+                reset();
+              }}
+            >
+              Sign Up
             </button>
+          </div>
 
-            <p className="auth-switch">
-              Already have an account?
-              <span onClick={() => setActiveTab("signin")}>
-                Sign In
-              </span>
-            </p>
-          </form>
+          {activeTab === "signin" ? (
+            <form onSubmit={handleSubmit(handleSignIn)} className="auth-form">
+              <label>
+                <span>Email Address</span>
+                <input
+                  type="email"
+                  placeholder="Enter Email"
+                  {...register("email", { required: "Email is required" })}
+                />
+                {errors.email && <small>{errors.email.message}</small>}
+              </label>
 
-        )}
+              <label>
+                <span>Password</span>
+                <input
+                  type="password"
+                  placeholder="Enter Password"
+                  {...register("password", {
+                    required: "Password is required"
+                  })}
+                />
+                {errors.password && <small>{errors.password.message}</small>}
+              </label>
 
+              <button type="submit" className="auth-submit">
+                Sign In ↗
+              </button>
+
+              <p className="auth-switch">
+                Don&apos;t have an account?{" "}
+                <span onClick={() => setActiveTab("signup")}>Sign Up</span>
+              </p>
+            </form>
+          ) : (
+            <form onSubmit={handleSubmit(handleSignUp)} className="auth-form">
+              <label>
+                <span>Username</span>
+                <input
+                  type="text"
+                  placeholder="Enter Username"
+                  {...register("name", { required: "Username is required" })}
+                />
+                {errors.name && <small>{errors.name.message}</small>}
+              </label>
+
+              <label>
+                <span>Email Address</span>
+                <input
+                  type="email"
+                  placeholder="Enter Email"
+                  {...register("email", { required: "Email is required" })}
+                />
+                {errors.email && <small>{errors.email.message}</small>}
+              </label>
+
+              <label>
+                <span>Password</span>
+                <input
+                  type="password"
+                  placeholder="Enter Password"
+                  {...register("password", {
+                    required: "Password is required",
+                    minLength: {
+                      value: 6,
+                      message: "Minimum 6 characters required"
+                    }
+                  })}
+                />
+                {errors.password && <small>{errors.password.message}</small>}
+              </label>
+
+              <label>
+                <span>Phone Number</span>
+                <input
+                  type="tel"
+                  placeholder="Enter 10-digit Phone Number"
+                  {...register("phone", {
+                    required: "Phone number is required",
+                    pattern: {
+                      value: /^[0-9]{10}$/,
+                      message: "Enter valid 10-digit number"
+                    }
+                  })}
+                />
+                {errors.phone && <small>{errors.phone.message}</small>}
+              </label>
+
+              <button type="submit" className="auth-submit">
+                Create Account ↗
+              </button>
+
+              <p className="auth-switch">
+                Already have an account?{" "}
+                <span onClick={() => setActiveTab("signin")}>Sign In</span>
+              </p>
+            </form>
+          )}
+        </div>
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

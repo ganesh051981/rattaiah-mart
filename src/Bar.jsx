@@ -1,10 +1,10 @@
-
-import { useState } from "react";
+import { useMemo, useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "./cartSlice.js";
-import "./Bar.css";
 import { toast } from "react-toastify";
+import SiteFooter from "./components/SiteFooter.jsx";
+import "./Bar.css";
 
 const drinks = [
   {
@@ -19,7 +19,8 @@ const drinks = [
     category: "Lager",
     description: "Smooth and balanced",
     price: 200,
-    image: "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=600"
+    image:
+      "https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=600&auto=format&fit=crop&q=80"
   },
   {
     name: "Dark Lager",
@@ -33,7 +34,7 @@ const drinks = [
     category: "Craft",
     description: "Distinctive craft flavour",
     price: 250,
-    image: "https://images.unsplash.com/photo-1532634896-26909d0d4b6b?w=600"
+    image: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600"
   },
   {
     name: "Golden Brew",
@@ -62,276 +63,216 @@ const categories = [
 function Bar() {
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState("featured");
+  const [addedName, setAddedName] = useState(null);
+  const timerRef = useRef(null);
 
-  // Redux cart
   const dispatch = useDispatch();
   const cartItems = useSelector((state) => state.cart);
 
-  // Calculate total quantity in cart
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
   const totalCartItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
-  // Filter drinks
-  const filteredDrinks = drinks.filter((drink) => {
-    const matchesCategory =
-      category === "All" || drink.category === category;
+  const getQty = (name) => {
+    const found = cartItems.find((i) => i.name === name);
+    return found ? found.quantity : 0;
+  };
 
-    const matchesSearch =
-      drink.name.toLowerCase().includes(search.toLowerCase());
+  const filteredDrinks = useMemo(() => {
+    const list = drinks.filter((drink) => {
+      const matchesCategory =
+        category === "All" || drink.category === category;
+      const matchesSearch = drink.name
+        .toLowerCase()
+        .includes(search.toLowerCase());
+      return matchesCategory && matchesSearch;
+    });
 
-    return matchesCategory && matchesSearch;
-  });
+    if (sortBy === "low") return [...list].sort((a, b) => a.price - b.price);
+    if (sortBy === "high") return [...list].sort((a, b) => b.price - a.price);
+    return list;
+  }, [category, search, sortBy]);
 
-  // Add drink to shared Redux cart
   const handleAddToCart = (drink) => {
     dispatch(addToCart(drink));
-
     toast.success(`${drink.name} added to cart!`);
+    setAddedName(drink.name);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setAddedName(null), 1000);
   };
 
   return (
-    <div className="bar-page">
+    <div className="rm-page bar-page">
+      {/* HERO */}
+      <section className="rm-hero">
+        <img
+          className="rm-hero-bg"
+          src="https://images.unsplash.com/photo-1608270586620-248524c67de9?w=1600"
+          alt="Rattaiah Bar beverage collection"
+        />
+        <div className="rm-hero-overlay" />
 
-      {/* HERO SECTION */}
-      <section className="bar-hero">
-        <div className="bar-hero-image">
-          <img
-            src="https://images.unsplash.com/photo-1608270586620-248524c67de9?w=1600"
-            alt="Beverage collection"
-          />
-        </div>
-
-        <div className="bar-hero-content">
-          <p className="bar-label">THE RATTAIAH COLLECTION</p>
-
+        <div className="rm-hero-inner">
+          <p className="rm-eyebrow">THE RATTAIAH CELLAR · COLLECTION</p>
           <h1>
             QUALITY YOU CAN TASTE.
-            <br />
             <span>EXPERIENCES TO REMEMBER.</span>
           </h1>
-
-          <div className="bar-hero-line"></div>
-
-          <p className="bar-hero-description">
-            Discover our carefully presented beverage collection,
-            selected for distinctive flavours, quality and memorable
-            moments at Rattaiah Mart.
+          <div className="rm-hero-rule" />
+          <p className="rm-hero-desc">
+            Discover our carefully curated beverage collection — crisp
+            pilsners, smooth lagers, rich dark malts, and signature craft pours.
           </p>
-
-          <div className="bar-hero-buttons">
-            <a href="#bar-products" className="bar-primary-btn">
-              EXPLORE COLLECTION →
+          <div className="rm-hero-actions">
+            <a href="#bar-products" className="rm-btn-gold">
+              EXPLORE COLLECTION <span>→</span>
             </a>
-
-            <a href="#bar-story" className="bar-secondary-btn">
-              OUR STORY
-            </a>
+            <Link to="/cart" className="rm-btn-outline">
+              VIEW CART ({totalCartItems})
+            </Link>
           </div>
-
-          <div className="bar-benefits">
-            <span>✦ Curated Collection</span>
-            <span>✦ Quality Selection</span>
-            <span>✦ Great Experience</span>
-          </div>
-        </div>
-
-        <div className="bar-hero-number">01 / COLLECTION</div>
-      </section>
-
-      {/* COLLECTION CATEGORIES */}
-      <section className="bar-categories">
-        <div className="bar-section-intro">
-          <p>FIND YOUR FAVOURITE</p>
-          <h2>Explore Our Collection</h2>
-          <span>
-            Browse through our different beverage selections.
-          </span>
-        </div>
-
-        <div className="bar-category-grid">
-          {categories.map((item) => (
-            <button
-              key={item.name}
-              className={category === item.name ? "chosen" : ""}
-              onClick={() => setCategory(item.name)}
-            >
-              <span>{item.icon}</span>
-              <strong>{item.name}</strong>
-              <small>
-                {category === item.name ? "SELECTED" : "EXPLORE"}
-              </small>
-            </button>
-          ))}
         </div>
       </section>
 
-      {/* FEATURED COLLECTION */}
-      <section className="bar-promo">
-        <div className="bar-promo-content">
-          <p>FEATURED COLLECTION</p>
-          <h2>
-            Discover Something
-            <br />
-            <span>Distinctive.</span>
-          </h2>
-          <p>
-            Explore a collection presented with attention
-            to quality, detail and experience.
-          </p>
-          <a href="#bar-products">EXPLORE NOW →</a>
-        </div>
-
-        <div className="bar-promo-image">
-          <img
-            src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=900"
-            alt="Featured collection"
-          />
-        </div>
-      </section>
-
-      {/* PRODUCTS */}
-      <section className="bar-products" id="bar-products">
-        <div className="bar-heading">
-          <div>
-            <p>HANDPICKED FOR YOU</p>
-            <h2>Our Collection</h2>
-          </div>
-
-          <div className="bar-search">
-            <input
-              type="text"
-              placeholder="Search collection..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-            <span>⌕</span>
-          </div>
-        </div>
-
-        {/* REDUX CART COUNT */}
-        <div className="bar-product-count">
-          <span>{filteredDrinks.length} ITEMS</span>
-
-          <span>
-            YOUR SELECTED CATEGORY: {category.toUpperCase()}
-          </span>
-
-          <Link to="/cart">
-            CART: {totalCartItems} | VIEW CART ↗
-          </Link>
-        </div>
-
-        <div className="bar-product-grid">
-          {filteredDrinks.map((drink) => (
-            <div className="bar-product-card" key={drink.name}>
-              <div className="bar-product-image">
-                <span className="bar-product-tag">
-                  {drink.category}
-                </span>
-
-                <img src={drink.image} alt={drink.name} />
-              </div>
-
-              <div className="bar-product-info">
-                <p className="bar-product-category">
-                  {drink.category.toUpperCase()} COLLECTION
-                </p>
-
-                <h3>{drink.name}</h3>
-                <p>{drink.description}</p>
-
-                <div className="bar-product-bottom">
-                  <strong>₹{drink.price}</strong>
-
-                  <button
-                    type="button"
-                    onClick={() => handleAddToCart(drink)}
-                  >
-                    ADD TO CART +
-                  </button>
-                </div>
-              </div>
+      {/* COLLECTION BROWSER */}
+      <section className="bar-collection-sec" id="bar-products">
+        <div className="rm-container">
+          <div className="bar-head">
+            <div>
+              <p className="rm-eyebrow">HANDPICKED FOR YOU</p>
+              <h2 className="rm-serif">Our Cellar Collection.</h2>
             </div>
-          ))}
-        </div>
+            <Link to="/cart" className="rm-btn-forest">
+              VIEW CART ({totalCartItems}) ↗
+            </Link>
+          </div>
 
-        {filteredDrinks.length === 0 && (
-          <p className="bar-empty">
-            No items found. Try another search.
-          </p>
-        )}
+          <div className="rm-toolbar">
+            <div className="rm-filter-group" role="tablist" aria-label="Beverage style">
+              {categories.map((item) => (
+                <button
+                  key={item.name}
+                  type="button"
+                  className={`rm-filter-pill ${
+                    category === item.name ? "is-active" : ""
+                  }`}
+                  onClick={() => setCategory(item.name)}
+                >
+                  {item.icon} {item.name}
+                </button>
+              ))}
+            </div>
+
+            <div className="rm-controls-right">
+              <div className="rm-search-box">
+                <span aria-hidden="true">⌕</span>
+                <input
+                  type="text"
+                  placeholder="Search collection..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+
+              <select
+                className="rm-sort-select"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                aria-label="Sort beverages by price"
+              >
+                <option value="featured">Sort: Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          {filteredDrinks.length > 0 ? (
+            <div className="rm-product-grid">
+              {filteredDrinks.map((drink) => {
+                const qty = getQty(drink.name);
+
+                return (
+                  <article className="rm-card" key={drink.name}>
+                    <div className="rm-card-media">
+                      <img src={drink.image} alt={drink.name} loading="lazy" />
+                      <span className="rm-card-badge is-gold">
+                        {drink.category}
+                      </span>
+                      {qty > 0 && (
+                        <span className="rm-card-qty">In Cart: {qty}</span>
+                      )}
+                    </div>
+
+                    <div className="rm-card-body">
+                      <p className="rm-card-cat">{drink.category} COLLECTION</p>
+                      <h3>{drink.name}</h3>
+                      <p className="rm-card-sub">{drink.description}</p>
+
+                      <div className="rm-card-footer">
+                        <div className="rm-price">
+                          <strong>₹{drink.price}</strong>
+                        </div>
+
+                        <button
+                          type="button"
+                          className={`rm-add-btn ${
+                            addedName === drink.name ? "is-added" : ""
+                          }`}
+                          onClick={() => handleAddToCart(drink)}
+                        >
+                          {addedName === drink.name ? "ADDED ✓" : "+ ADD"}
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="bar-empty">
+              No beverages found. Try another style or search term.
+            </p>
+          )}
+        </div>
       </section>
 
-      {/* OUR STORY */}
-      <section className="bar-story" id="bar-story">
-        <div className="bar-story-image">
-          <img
-            src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1000"
-            alt="Collection experience"
-          />
-        </div>
-
-        <div className="bar-story-content">
-          <p>THE RATTAIAH EXPERIENCE</p>
-          <h2>
-            Good Taste.
-            <br />
-            <span>Great Moments.</span>
-          </h2>
-
-          <div className="bar-story-line"></div>
-
-          <p>
-            We believe every great experience begins with
-            quality and attention to detail. Discover the
-            Rattaiah Mart collection and enjoy a thoughtful
-            shopping experience.
-          </p>
-
-          <Link to="/aboutus">DISCOVER OUR STORY →</Link>
+      {/* CELLAR STORY */}
+      <section className="bar-story-sec">
+        <div className="rm-container bar-story-grid">
+          <div className="bar-story-img">
+            <img
+              src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1000"
+              alt="Rattaiah Bar ambiance"
+              loading="lazy"
+            />
+          </div>
+          <div className="bar-story-copy">
+            <p className="rm-eyebrow">THE RATTAIAH EXPERIENCE</p>
+            <h2 className="rm-serif">
+              Good Taste. <span>Great Moments.</span>
+            </h2>
+            <p>
+              Every pour in the Rattaiah collection is selected for character,
+              clarity, and balance. Enjoy chilled delivery alongside your
+              kitchen and produce favourites.
+            </p>
+            <Link to="/aboutus" className="rm-btn-forest">
+              DISCOVER OUR STORY ↗
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="bar-footer">
-        <div className="bar-footer-brand">
-          <h2>♧ RATTAIAH MART.</h2>
-          <p>Quality, taste and memorable experiences.</p>
-        </div>
-
-        <div>
-          <h3>QUICK LINKS</h3>
-          <Link to="/home">Home</Link>
-          <Link to="/veg">Vegetarian</Link>
-          <Link to="/nonveg">Non-Vegetarian</Link>
-          <Link to="/bar">Bar Collection</Link>
-        </div>
-
-        <div>
-          <h3>COMPANY</h3>
-          <Link to="/aboutus">About Us</Link>
-          <p>Our Collection</p>
-          <p>Contact</p>
-        </div>
-
-        <div>
-          <h3>CONTACT</h3>
-          <p>Hyderabad, Telangana</p>
-          <p>+91 98765 43210</p>
-          <p>info@rattaiahmart.com</p>
-        </div>
-      </footer>
-
-      <div className="bar-copyright">
-        © 2026 RATTAIAH MART. ALL RIGHTS RESERVED.
-        <p>
-          Alcohol sales and service are subject to applicable local
-          laws and age restrictions.
-        </p>
-      </div>
-
+      <SiteFooter legalNote="ALCOHOL SALES & SERVICE ARE SUBJECT TO APPLICABLE LOCAL LAWS AND AGE RESTRICTIONS." />
     </div>
   );
 }

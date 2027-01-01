@@ -1,9 +1,9 @@
-
-import { useState } from "react";
+import { useMemo, useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "./cartSlice.js";
 import { toast } from "react-toastify";
+import SiteFooter from "./components/SiteFooter.jsx";
 import "./Veg.css";
 
 const products = [
@@ -13,6 +13,7 @@ const products = [
     oldPrice: 55,
     weight: "1 kg",
     category: "Veg",
+    group: "Vegetables",
     image:
       "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=700"
   },
@@ -22,6 +23,7 @@ const products = [
     oldPrice: 65,
     weight: "1 dozen",
     category: "Veg",
+    group: "Fruits",
     image:
       "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=700"
   },
@@ -31,6 +33,7 @@ const products = [
     oldPrice: 60,
     weight: "1 kg",
     category: "Veg",
+    group: "Vegetables",
     image:
       "https://images.unsplash.com/photo-1445282768818-728615cc910a?w=700"
   },
@@ -40,6 +43,7 @@ const products = [
     oldPrice: 85,
     weight: "500 g",
     category: "Veg",
+    group: "Vegetables",
     image:
       "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=700"
   },
@@ -49,6 +53,7 @@ const products = [
     oldPrice: 50,
     weight: "500 g",
     category: "Veg",
+    group: "Vegetables",
     image:
       "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=700"
   },
@@ -58,6 +63,7 @@ const products = [
     oldPrice: 55,
     weight: "1 kg",
     category: "Veg",
+    group: "Vegetables",
     image:
       "https://images.unsplash.com/photo-1508747703725-719777637510?w=700"
   }
@@ -66,306 +72,255 @@ const products = [
 const categories = [
   {
     name: "Fresh Vegetables",
+    filterKey: "Vegetables",
     image:
-      "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400"
+      "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500"
   },
   {
     name: "Fresh Fruits",
+    filterKey: "Fruits",
     image:
-      "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=400"
+      "https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=500"
   },
   {
-    name: "Leafy Greens",
+    name: "Leafy & Greens",
+    filterKey: "Vegetables",
     image:
-      "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400"
+      "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=500"
   },
   {
-    name: "Organic Foods",
+    name: "Organic Picks",
+    filterKey: "All",
     image:
-      "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400"
+      "https://images.unsplash.com/photo-1542838132-92c53300491e?w=500"
   }
 ];
 
 function Veg() {
   const [search, setSearch] = useState("");
+  const [selectedGroup, setSelectedGroup] = useState("All");
+  const [sortBy, setSortBy] = useState("featured");
+  const [addedName, setAddedName] = useState(null);
+  const timerRef = useRef(null);
 
   const dispatch = useDispatch();
   const cartItems = useSelector((state) => state.cart);
 
-  const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(search.toLowerCase())
-  );
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const totalCartItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
+  const getQty = (name) => {
+    const found = cartItems.find((i) => i.name === name);
+    return found ? found.quantity : 0;
+  };
+
+  const filteredProducts = useMemo(() => {
+    const list = products.filter((product) => {
+      const matchesGroup =
+        selectedGroup === "All" || product.group === selectedGroup;
+      const matchesSearch = product.name
+        .toLowerCase()
+        .includes(search.toLowerCase());
+      return matchesGroup && matchesSearch;
+    });
+
+    if (sortBy === "low") return [...list].sort((a, b) => a.price - b.price);
+    if (sortBy === "high") return [...list].sort((a, b) => b.price - a.price);
+    return list;
+  }, [search, selectedGroup, sortBy]);
+
   const handleAddToCart = (product) => {
     dispatch(addToCart(product));
     toast.success(`${product.name} added to cart!`);
+    setAddedName(product.name);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setAddedName(null), 1000);
   };
 
   return (
-    <div className="veg-page">
-
+    <div className="rm-page veg-page">
       {/* HERO */}
-
-      <section className="veg-hero">
+      <section className="rm-hero">
         <img
-          className="veg-hero-bg"
+          className="rm-hero-bg"
           src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1600"
           alt="Fresh vegetables"
         />
+        <div className="rm-hero-overlay" />
 
-        <div className="veg-hero-overlay"></div>
-
-        <div className="veg-hero-content">
-          <p className="veg-eyebrow">FRESH FROM THE FARM · RATTAIAH MART</p>
-
+        <div className="rm-hero-inner">
+          <p className="rm-eyebrow">FRESH FROM THE FARM · RATTAIAH MART</p>
           <h1>
             GOOD FOOD.
             <span>GREENER LIFE.</span>
           </h1>
-
-          <div className="veg-line"></div>
-
-          <p className="veg-hero-description">
-            Bring home the goodness of nature with fresh vegetables,
-            delicious fruits and carefully selected everyday essentials.
-            Freshness you can see, quality you can trust.
+          <div className="rm-hero-rule" />
+          <p className="rm-hero-desc">
+            Bring home the goodness of nature with fresh vegetables, orchard
+            fruits, and carefully selected everyday essentials.
           </p>
-
-          <div className="veg-hero-buttons">
-            <a href="#veg-products" className="veg-primary-btn">
-              EXPLORE PRODUCTS <span>→</span>
+          <div className="rm-hero-actions">
+            <a href="#veg-products" className="rm-btn-gold">
+              EXPLORE PRODUCE <span>→</span>
             </a>
-
-            <Link to="/aboutus" className="veg-secondary-btn">
-              OUR STORY ↗
+            <Link to="/cart" className="rm-btn-outline">
+              VIEW CART ({totalCartItems})
             </Link>
           </div>
         </div>
-
-        <div className="veg-hero-note">
-          FRESHNESS YOU CAN TRUST — EVERY SINGLE DAY
-        </div>
       </section>
 
-      {/* BENEFITS */}
-
-      <section className="veg-benefits">
-        <div><span>✦</span> FARM FRESH QUALITY</div>
-        <div><span>✦</span> CAREFULLY SELECTED</div>
-        <div><span>✦</span> GREAT EVERYDAY VALUE</div>
-        <div><span>✦</span> FRESHNESS YOU TRUST</div>
-      </section>
-
-      {/* CATEGORIES */}
-
-      <section className="veg-categories">
-        <div className="veg-section-heading">
-          <div>
-            <p className="veg-eyebrow">EXPLORE OUR SELECTION</p>
-            <h2>Freshness in Every Category.</h2>
+      {/* CATEGORY THUMBNAILS */}
+      <section className="veg-section">
+        <div className="rm-container">
+          <div className="veg-head">
+            <div>
+              <p className="rm-eyebrow">EXPLORE OUR SELECTION</p>
+              <h2 className="rm-serif">Freshness in Every Aisle.</h2>
+            </div>
+            <p className="veg-head-note">
+              Click a produce category to filter our daily harvest below.
+            </p>
           </div>
 
-          <p className="veg-heading-description">
-            Discover everyday essentials selected to bring freshness
-            and goodness to your table.
-          </p>
-        </div>
-
-        <div className="veg-category-grid">
-          {categories.map((category, index) => (
-            <div className="veg-category-card" key={category.name}>
-              <div className="veg-category-image">
-                <img src={category.image} alt={category.name} />
-                <span>0{index + 1}</span>
-              </div>
-
-              <div className="veg-category-info">
-                <h3>{category.name}</h3>
-                <a href="#veg-products">EXPLORE ↗</a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* OFFER BANNER */}
-
-      <section className="veg-offer">
-        <div className="veg-offer-content">
-          <p className="veg-eyebrow">A LITTLE MORE FRESHNESS</p>
-
-          <h2>
-            GOODNESS THAT
-            <span> GROWS WITH YOU.</span>
-          </h2>
-
-          <p>
-            Make every meal special with fresh picks and everyday
-            favourites from Rattaiah Mart.
-          </p>
-
-          <a href="#veg-products" className="veg-offer-btn">
-            SHOP FRESH PICKS ↗
-          </a>
-        </div>
-
-        <div className="veg-offer-image">
-          <img
-            src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000"
-            alt="Fresh market vegetables"
-          />
+          <div className="veg-cat-grid">
+            {categories.map((cat, idx) => (
+              <a
+                href="#veg-products"
+                key={cat.name}
+                className={`veg-cat-card ${
+                  selectedGroup === cat.filterKey ? "is-selected" : ""
+                }`}
+                onClick={() => setSelectedGroup(cat.filterKey)}
+              >
+                <div className="veg-cat-img">
+                  <img src={cat.image} alt={cat.name} loading="lazy" />
+                  <span>0{idx + 1}</span>
+                </div>
+                <div className="veg-cat-body">
+                  <h3>{cat.name}</h3>
+                  <span>EXPLORE ↗</span>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* PRODUCTS */}
-
-      <section className="veg-products" id="veg-products">
-        <div className="veg-section-heading veg-product-heading">
-          <div>
-            <p className="veg-eyebrow">HANDPICKED FOR YOU</p>
-            <h2>Fresh Vegetable Picks.</h2>
-          </div>
-
-          <div className="veg-product-actions">
-            <div className="veg-search">
-              <span>⌕</span>
-              <input
-                type="text"
-                placeholder="Search vegetables..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
+      <section className="veg-products-sec" id="veg-products">
+        <div className="rm-container">
+          <div className="veg-head">
+            <div>
+              <p className="rm-eyebrow">HANDPICKED FOR YOU</p>
+              <h2 className="rm-serif">Fresh Produce Picks.</h2>
             </div>
-
-            <Link to="/cart" className="veg-cart-link">
-              VIEW CART <span>({totalCartItems})</span> ↗
+            <Link to="/cart" className="rm-btn-forest">
+              VIEW CART ({totalCartItems}) ↗
             </Link>
           </div>
-        </div>
 
-        <div className="veg-product-grid">
+          <div className="rm-toolbar">
+            <div className="rm-filter-group" role="tablist" aria-label="Produce category">
+              {["All", "Vegetables", "Fruits"].map((grp) => (
+                <button
+                  key={grp}
+                  type="button"
+                  className={`rm-filter-pill ${
+                    selectedGroup === grp ? "is-active" : ""
+                  }`}
+                  onClick={() => setSelectedGroup(grp)}
+                >
+                  {grp}
+                </button>
+              ))}
+            </div>
+
+            <div className="rm-controls-right">
+              <div className="rm-search-box">
+                <span aria-hidden="true">⌕</span>
+                <input
+                  type="text"
+                  placeholder="Search vegetables or fruits..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+
+              <select
+                className="rm-sort-select"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                aria-label="Sort produce by price"
+              >
+                <option value="featured">Sort: Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
           {filteredProducts.length > 0 ? (
-            filteredProducts.map((product) => {
-              const discount = Math.round(
-                ((product.oldPrice - product.price) / product.oldPrice) * 100
-              );
+            <div className="rm-product-grid">
+              {filteredProducts.map((product) => {
+                const discount = Math.round(
+                  ((product.oldPrice - product.price) / product.oldPrice) * 100
+                );
+                const qty = getQty(product.name);
 
-              return (
-                <div className="veg-product-card" key={product.name}>
-                  <div className="veg-product-image">
-                    <img src={product.image} alt={product.name} />
-                    <span>{discount}% OFF</span>
-                  </div>
-
-                  <div className="veg-product-info">
-                    <p className="veg-product-label">FRESH COLLECTION</p>
-
-                    <h3>{product.name}</h3>
-
-                    <p className="veg-product-weight">{product.weight}</p>
-
-                    <div className="veg-product-price">
-                      <strong>₹{product.price}</strong>
-                      <del>₹{product.oldPrice}</del>
+                return (
+                  <article className="rm-card" key={product.name}>
+                    <div className="rm-card-media">
+                      <img src={product.image} alt={product.name} loading="lazy" />
+                      <span className="rm-card-badge">{discount}% OFF</span>
+                      {qty > 0 && (
+                        <span className="rm-card-qty">In Cart: {qty}</span>
+                      )}
                     </div>
 
-                    <button onClick={() => handleAddToCart(product)}>
-                      ADD TO CART <span>+</span>
-                    </button>
-                  </div>
-                </div>
-              );
-            })
+                    <div className="rm-card-body">
+                      <p className="rm-card-cat">{product.group}</p>
+                      <h3>{product.name}</h3>
+                      <p className="rm-card-sub">{product.weight}</p>
+
+                      <div className="rm-card-footer">
+                        <div className="rm-price">
+                          <strong>₹{product.price}</strong>
+                          <del>₹{product.oldPrice}</del>
+                        </div>
+
+                        <button
+                          type="button"
+                          className={`rm-add-btn ${
+                            addedName === product.name ? "is-added" : ""
+                          }`}
+                          onClick={() => handleAddToCart(product)}
+                        >
+                          {addedName === product.name ? "ADDED ✓" : "+ ADD"}
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           ) : (
-            <p className="veg-no-results">
-              No vegetables found. Try another search.
+            <p className="veg-empty">
+              No produce matched your search. Try clearing the filter.
             </p>
           )}
         </div>
       </section>
 
-      {/* BRAND PROMISE */}
-
-      <section className="veg-promise">
-        <p className="veg-eyebrow">THE RATTAIAH MART PROMISE</p>
-
-        <h2>
-          MORE THAN GROCERIES.
-          <span> IT'S A WAY OF LIFE.</span>
-        </h2>
-
-        <div className="veg-promise-grid">
-          <div>
-            <strong>01</strong>
-            <h3>Freshness First</h3>
-            <p>Fresh selections for your everyday needs.</p>
-          </div>
-
-          <div>
-            <strong>02</strong>
-            <h3>Quality Matters</h3>
-            <p>Carefully selected products you can trust.</p>
-          </div>
-
-          <div>
-            <strong>03</strong>
-            <h3>Honest Value</h3>
-            <p>Everyday essentials at great value.</p>
-          </div>
-
-          <div>
-            <strong>04</strong>
-            <h3>Customer First</h3>
-            <p>Your satisfaction is always important to us.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-
-      <footer className="veg-footer">
-        <div className="veg-footer-brand">
-          <h2>RATTAIAH MART</h2>
-          <span>FRESHNESS</span>
-          <p>
-            Bringing freshness, quality and goodness to your
-            everyday shopping experience.
-          </p>
-        </div>
-
-        <div>
-          <h3>EXPLORE</h3>
-          <Link to="/home">Home</Link>
-          <Link to="/veg">Vegetables</Link>
-          <Link to="/nonveg">Non-Veg</Link>
-          <Link to="/bar">Bar</Link>
-        </div>
-
-        <div>
-          <h3>QUICK LINKS</h3>
-          <Link to="/aboutus">About Us</Link>
-          <Link to="/cart">My Cart</Link>
-          <a href="#veg-products">Shop Products</a>
-        </div>
-
-        <div>
-          <h3>OUR PROMISE</h3>
-          <p>Freshness every day.</p>
-          <p>Quality you can trust.</p>
-          <p>Goodness in every choice.</p>
-        </div>
-      </footer>
-
-      <div className="veg-copyright">
-        <span>© 2026 RATTAIAH MART. ALL RIGHTS RESERVED.</span>
-        <span>FRESHNESS YOU CAN TRUST.</span>
-      </div>
-
+      <SiteFooter legalNote="FRESHNESS YOU CAN TRUST." />
     </div>
   );
 }

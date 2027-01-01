@@ -1,0 +1,156 @@
+.orders-shell {
+  padding-top: 48px;
+  padding-bottom: 84px;
+}
+
+.orders-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.orders-top h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--rm-forest);
+  margin: 0 0 6px;
+}
+
+.orders-sub {
+  font-size: 14px;
+  color: var(--rm-muted);
+  margin: 0;
+}
+
+.orders-empty-card {
+  padding: 72px 24px;
+  text-align: center;
+  background: var(--rm-ivory-soft);
+  border: 1px solid var(--rm-border);
+  border-radius: 18px;
+}
+
+.orders-empty-card h2 {
+  font-size: 30px;
+  color: var(--rm-forest);
+  margin: 0 0 10px;
+}
+
+.orders-empty-card p {
+  color: var(--rm-muted);
+  margin: 0 0 24px;
+}
+
+.orders-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.order-card {
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid var(--rm-border);
+  border-radius: 18px;
+}
+
+.order-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rm-border);
+}
+
+.order-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--rm-gold);
+}
+
+.order-card-head h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 22px;
+  color: var(--rm-forest);
+  margin: 4px 0;
+}
+
+.order-date {
+  font-size: 13px;
+  color: var(--rm-muted);
+  margin: 0;
+}
+
+.order-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(21, 58, 45, 0.1);
+  color: var(--rm-forest);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.order-customer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rm-border);
+  font-size: 13px;
+  color: var(--rm-muted);
+}
+
+.order-customer strong {
+  color: var(--rm-ink);
+}
+
+.order-items {
+  padding: 18px 0;
+}
+
+.order-items h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rm-muted);
+  margin: 0 0 12px;
+}
+
+.order-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.order-item-row strong {
+  display: block;
+  color: var(--rm-ink);
+  font-size: 14.5px;
+}
+
+.order-item-row span {
+  font-size: 12.5px;
+  color: var(--rm-muted);
+}
+
+.order-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--rm-border);
+  font-size: 16px;
+  color: var(--rm-forest);
+}
+
+.order-total-row strong {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 22px;
+}
