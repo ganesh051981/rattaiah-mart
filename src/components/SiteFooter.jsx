@@ -19,6 +19,7 @@ function SiteFooter({ legalNote }) {
           <Link to="/veg">Vegetables &amp; Fruits</Link>
           <Link to="/nonveg">Non-Veg Specials</Link>
           <Link to="/bar">Bar Collection</Link>
+          <Link to="/grocery">Grocery &amp; Pantry</Link>
         </div>
 
         <div className="rm-footer-col">

@@ -284,9 +284,21 @@
   flex: 1;
   padding: 10px 14px;
   border-radius: 999px;
-  border: 1px solid var(--rm-border);
-  font-size: 13px;
+  border: 1px solid #c9cbc0;
+  background: #ffffff;
+  color: #202923;
+  font-size: 13.5px;
   outline: none;
+}
+
+.cart-coupon-row input::placeholder {
+  color: #6c756d;
+  opacity: 1;
+}
+
+.cart-coupon-row input:focus {
+  border-color: var(--rm-forest);
+  box-shadow: 0 0 0 3px rgba(21, 58, 45, 0.12);
 }
 
 .cart-coupon-msg {
@@ -350,18 +362,26 @@
 .cart-field input,
 .cart-field textarea {
   width: 100%;
-  padding: 10px 13px;
+  padding: 11px 14px;
   border-radius: 10px;
-  border: 1px solid var(--rm-border);
-  background: var(--rm-ivory-soft);
+  border: 1px solid #c9cbc0;
+  background: #ffffff;
+  color: #202923;
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 14px;
   outline: none;
+}
+
+.cart-field input::placeholder,
+.cart-field textarea::placeholder {
+  color: #6c756d;
+  opacity: 1;
 }
 
 .cart-field input:focus,
 .cart-field textarea:focus {
   border-color: var(--rm-forest);
+  box-shadow: 0 0 0 3px rgba(21, 58, 45, 0.12);
 }
 
 .cart-gps-btn,

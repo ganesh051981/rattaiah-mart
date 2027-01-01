@@ -16,6 +16,7 @@ import "react-toastify/dist/ReactToastify.css";
 import Home from "./Home";
 import Veg from "./Veg";
 import NonVeg from "./NonVeg";
+import Grocery from "./Grocery";
 import AboutUs from "./AboutUs";
 import Bar from "./Bar";
 import Cart from "./Cart";
@@ -90,6 +91,9 @@ function AppContent() {
           <NavLink to="/bar" onClick={closeMenus}>
             Bar
           </NavLink>
+          <NavLink to="/grocery" onClick={closeMenus}>
+            Grocery
+          </NavLink>
           <NavLink to="/aboutus" onClick={closeMenus}>
             About Us
           </NavLink>
@@ -157,6 +161,7 @@ function AppContent() {
           <Route path="/veg" element={<Veg />} />
           <Route path="/nonveg" element={<NonVeg />} />
           <Route path="/bar" element={<Bar />} />
+          <Route path="/grocery" element={<Grocery />} />
           <Route path="/aboutus" element={<AboutUs />} />
           <Route path="/cart" element={<Cart />} />
 
